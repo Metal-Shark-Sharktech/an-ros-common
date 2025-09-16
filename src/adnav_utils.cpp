@@ -196,8 +196,9 @@ namespace utils {
                 // Stream in interface number and name.
                 ss << "\n\t" << std::setw(2) << std::right << i << " | IF Name: " << ptr_entry->ifa_name << "\t";
 
-                // Check that the interface is IPv4
-                sa_family_t address_family = ptr_entry->ifa_addr->sa_family;
+                // Check that the interface is IPv4. Sometimes these entries don't have a family (eg: virtual canbus interface),
+                // so guard against those
+                sa_family_t address_family = ptr_entry->ifa_addr != nullptr ? ptr_entry->ifa_addr->sa_family : AF_UNSPEC;
                 if (address_family == AF_INET) {
                     // IPv4
 
